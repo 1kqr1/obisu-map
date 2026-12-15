@@ -1,482 +1,6 @@
 [
   {
-    "id": "oita-2026-12-01-morning-0-2364338_4903130_misc",
-    "date": "2026-12-01",
-    "weekday": "火",
-    "time_band": "morning",
-    "raw_location": "由布市挾間町",
-    "lat": 33.219074,
-    "lon": 131.528381,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-02-morning-1-2364338_4903130_misc",
-    "date": "2026-12-02",
-    "weekday": "水",
-    "time_band": "morning",
-    "raw_location": "臼杵市深田",
-    "lat": 33.082027,
-    "lon": 131.777695,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-03-morning-2-2364338_4903130_misc",
-    "date": "2026-12-03",
-    "weekday": "木",
-    "time_band": "morning",
-    "raw_location": "日出町藤原",
-    "lat": 33.381088,
-    "lon": 131.541473,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-03-morning-3-2364338_4903130_misc",
-    "date": "2026-12-03",
-    "weekday": "木",
-    "time_band": "morning",
-    "raw_location": "大分市神崎",
-    "lat": 33.250095,
-    "lon": 131.554642,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-03-afternoon-4-2364338_4903130_misc",
-    "date": "2026-12-03",
-    "weekday": "木",
-    "time_band": "afternoon",
-    "raw_location": "佐伯市青山",
-    "lat": 32.8605,
-    "lon": 131.87616,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-03-afternoon-5-2364338_4903130_misc",
-    "date": "2026-12-03",
-    "weekday": "木",
-    "time_band": "afternoon",
-    "raw_location": "大分市横瀬",
-    "lat": 33.182095,
-    "lon": 131.520248,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-03-afternoon-6-2364338_4903130_misc",
-    "date": "2026-12-03",
-    "weekday": "木",
-    "time_band": "afternoon",
-    "raw_location": "大分市神崎",
-    "lat": 33.250095,
-    "lon": 131.554642,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-05-morning-7-2364338_4903130_misc",
-    "date": "2026-12-05",
-    "weekday": "土",
-    "time_band": "morning",
-    "raw_location": "九重町田野",
-    "lat": 33.152756,
-    "lon": 131.235001,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-06-morning-8-2364338_4903130_misc",
-    "date": "2026-12-06",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "豊後大野市三重町",
-    "lat": 32.995415,
-    "lon": 131.581146,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-06-morning-9-2364338_4903130_misc",
-    "date": "2026-12-06",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "九重町町田",
-    "lat": 33.189964,
-    "lon": 131.185135,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-06-afternoon-10-2364338_4903130_misc",
-    "date": "2026-12-06",
-    "weekday": "日",
-    "time_band": "afternoon",
-    "raw_location": "大分市神崎",
-    "lat": 33.250095,
-    "lon": 131.554642,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-08-morning-11-2364338_4903130_misc",
-    "date": "2026-12-08",
-    "weekday": "火",
-    "time_band": "morning",
-    "raw_location": "別府市亀川東町",
-    "lat": 33.324329,
-    "lon": 131.497406,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-08-afternoon-12-2364338_4903130_misc",
-    "date": "2026-12-08",
-    "weekday": "火",
-    "time_band": "afternoon",
-    "raw_location": "佐伯市弥生",
-    "lat": 32.973133,
-    "lon": 131.848007,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-morning-13-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "morning",
-    "raw_location": "日出町藤原",
-    "lat": 33.381088,
-    "lon": 131.541473,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-morning-14-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "morning",
-    "raw_location": "臼杵市深田",
-    "lat": 33.082027,
-    "lon": 131.777695,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-morning-15-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "morning",
-    "raw_location": "佐伯市米水津",
-    "lat": 32.892094,
-    "lon": 131.970245,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-afternoon-16-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "afternoon",
-    "raw_location": "別府市鶴見",
-    "lat": 33.30183,
-    "lon": 131.485153,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-afternoon-17-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "afternoon",
-    "raw_location": "豊後高田市草地",
-    "lat": 33.580139,
-    "lon": 131.478226,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-09-afternoon-18-2364338_4903130_misc",
-    "date": "2026-12-09",
-    "weekday": "水",
-    "time_band": "afternoon",
-    "raw_location": "大分市神崎",
-    "lat": 33.250095,
-    "lon": 131.554642,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-12-morning-19-2364338_4903130_misc",
-    "date": "2026-12-12",
-    "weekday": "土",
-    "time_band": "morning",
-    "raw_location": "大分市松岡",
-    "lat": 33.187019,
-    "lon": 131.664948,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-20-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "国東市国東町",
-    "lat": 33.560703,
-    "lon": 131.724274,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-21-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "日田市大肥",
-    "lat": 33.364155,
-    "lon": 130.873398,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-22-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "杵築市向野",
-    "lat": 33.417038,
-    "lon": 131.616074,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-23-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "佐伯市宇目",
-    "lat": 32.824474,
-    "lon": 131.711624,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-24-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "豊後高田市草地",
-    "lat": 33.580139,
-    "lon": 131.478226,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-morning-25-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "morning",
-    "raw_location": "竹田市平田",
-    "lat": 32.982433,
-    "lon": 131.362198,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-13-afternoon-26-2364338_4903130_misc",
-    "date": "2026-12-13",
-    "weekday": "日",
-    "time_band": "afternoon",
-    "raw_location": "大分市神崎",
-    "lat": 33.250095,
-    "lon": 131.554642,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-14-morning-27-2364338_4903130_misc",
-    "date": "2026-12-14",
-    "weekday": "月",
-    "time_band": "morning",
-    "raw_location": "日田市大肥",
-    "lat": 33.364155,
-    "lon": 130.873398,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-14-morning-28-2364338_4903130_misc",
-    "date": "2026-12-14",
-    "weekday": "月",
-    "time_band": "morning",
-    "raw_location": "別府市鶴見",
-    "lat": 33.30183,
-    "lon": 131.485153,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-14-afternoon-29-2364338_4903130_misc",
-    "date": "2026-12-14",
-    "weekday": "月",
-    "time_band": "afternoon",
-    "raw_location": "豊後大野市犬飼町",
-    "lat": 33.079105,
-    "lon": 131.626068,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-14-afternoon-30-2364338_4903130_misc",
-    "date": "2026-12-14",
-    "weekday": "月",
-    "time_band": "afternoon",
-    "raw_location": "臼杵市野津町",
-    "lat": 33.027771,
-    "lon": 131.646561,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-15-morning-31-2364338_4903130_misc",
-    "date": "2026-12-15",
-    "weekday": "火",
-    "time_band": "morning",
-    "raw_location": "日出町藤原",
-    "lat": 33.381088,
-    "lon": 131.541473,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-15-morning-32-2364338_4903130_misc",
-    "date": "2026-12-15",
-    "weekday": "火",
-    "time_band": "morning",
-    "raw_location": "由布市湯布院町",
-    "lat": 33.196159,
-    "lon": 131.349655,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-15-afternoon-33-2364338_4903130_misc",
-    "date": "2026-12-15",
-    "weekday": "火",
-    "time_band": "afternoon",
-    "raw_location": "佐伯市弥生",
-    "lat": 32.973133,
-    "lon": 131.848007,
-    "accuracy": "town_level",
-    "prefecture": "大分県",
-    "source": "大分県警察",
-    "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
-  },
-  {
-    "id": "oita-2026-12-16-morning-0-2364338_4903137_misc",
+    "id": "oita-2026-12-16-morning-0-2364342_4903155_misc",
     "date": "2026-12-16",
     "weekday": "水",
     "time_band": "morning",
@@ -487,10 +11,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-16-afternoon-1-2364338_4903137_misc",
+    "id": "oita-2026-12-16-afternoon-1-2364342_4903155_misc",
     "date": "2026-12-16",
     "weekday": "水",
     "time_band": "afternoon",
@@ -501,10 +25,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-17-morning-2-2364338_4903137_misc",
+    "id": "oita-2026-12-17-morning-2-2364342_4903155_misc",
     "date": "2026-12-17",
     "weekday": "木",
     "time_band": "morning",
@@ -515,10 +39,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-17-morning-3-2364338_4903137_misc",
+    "id": "oita-2026-12-17-morning-3-2364342_4903155_misc",
     "date": "2026-12-17",
     "weekday": "木",
     "time_band": "morning",
@@ -529,10 +53,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-17-morning-4-2364338_4903137_misc",
+    "id": "oita-2026-12-17-morning-4-2364342_4903155_misc",
     "date": "2026-12-17",
     "weekday": "木",
     "time_band": "morning",
@@ -543,10 +67,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-18-afternoon-5-2364338_4903137_misc",
+    "id": "oita-2026-12-18-afternoon-5-2364342_4903155_misc",
     "date": "2026-12-18",
     "weekday": "金",
     "time_band": "afternoon",
@@ -557,10 +81,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-18-afternoon-6-2364338_4903137_misc",
+    "id": "oita-2026-12-18-afternoon-6-2364342_4903155_misc",
     "date": "2026-12-18",
     "weekday": "金",
     "time_band": "afternoon",
@@ -571,10 +95,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-19-morning-7-2364338_4903137_misc",
+    "id": "oita-2026-12-19-morning-7-2364342_4903155_misc",
     "date": "2026-12-19",
     "weekday": "土",
     "time_band": "morning",
@@ -585,10 +109,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-19-morning-8-2364338_4903137_misc",
+    "id": "oita-2026-12-19-morning-8-2364342_4903155_misc",
     "date": "2026-12-19",
     "weekday": "土",
     "time_band": "morning",
@@ -599,10 +123,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-19-morning-9-2364338_4903137_misc",
+    "id": "oita-2026-12-19-morning-9-2364342_4903155_misc",
     "date": "2026-12-19",
     "weekday": "土",
     "time_band": "morning",
@@ -613,10 +137,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-19-morning-10-2364338_4903137_misc",
+    "id": "oita-2026-12-19-morning-10-2364342_4903155_misc",
     "date": "2026-12-19",
     "weekday": "土",
     "time_band": "morning",
@@ -627,10 +151,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-20-morning-11-2364338_4903137_misc",
+    "id": "oita-2026-12-20-morning-11-2364342_4903155_misc",
     "date": "2026-12-20",
     "weekday": "日",
     "time_band": "morning",
@@ -641,10 +165,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-20-morning-12-2364338_4903137_misc",
+    "id": "oita-2026-12-20-morning-12-2364342_4903155_misc",
     "date": "2026-12-20",
     "weekday": "日",
     "time_band": "morning",
@@ -655,10 +179,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-22-morning-13-2364338_4903137_misc",
+    "id": "oita-2026-12-22-morning-13-2364342_4903155_misc",
     "date": "2026-12-22",
     "weekday": "火",
     "time_band": "morning",
@@ -669,10 +193,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-23-morning-14-2364338_4903137_misc",
+    "id": "oita-2026-12-23-morning-14-2364342_4903155_misc",
     "date": "2026-12-23",
     "weekday": "水",
     "time_band": "morning",
@@ -683,10 +207,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-23-afternoon-15-2364338_4903137_misc",
+    "id": "oita-2026-12-23-afternoon-15-2364342_4903155_misc",
     "date": "2026-12-23",
     "weekday": "水",
     "time_band": "afternoon",
@@ -697,10 +221,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-23-afternoon-16-2364338_4903137_misc",
+    "id": "oita-2026-12-23-afternoon-16-2364342_4903155_misc",
     "date": "2026-12-23",
     "weekday": "水",
     "time_band": "afternoon",
@@ -711,10 +235,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-23-afternoon-17-2364338_4903137_misc",
+    "id": "oita-2026-12-23-afternoon-17-2364342_4903155_misc",
     "date": "2026-12-23",
     "weekday": "水",
     "time_band": "afternoon",
@@ -725,10 +249,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-24-morning-18-2364338_4903137_misc",
+    "id": "oita-2026-12-24-morning-18-2364342_4903155_misc",
     "date": "2026-12-24",
     "weekday": "木",
     "time_band": "morning",
@@ -739,10 +263,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-25-morning-19-2364338_4903137_misc",
+    "id": "oita-2026-12-25-morning-19-2364342_4903155_misc",
     "date": "2026-12-25",
     "weekday": "金",
     "time_band": "morning",
@@ -753,10 +277,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-26-morning-20-2364338_4903137_misc",
+    "id": "oita-2026-12-26-morning-20-2364342_4903155_misc",
     "date": "2026-12-26",
     "weekday": "土",
     "time_band": "morning",
@@ -767,10 +291,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-26-morning-21-2364338_4903137_misc",
+    "id": "oita-2026-12-26-morning-21-2364342_4903155_misc",
     "date": "2026-12-26",
     "weekday": "土",
     "time_band": "morning",
@@ -781,10 +305,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-26-morning-22-2364338_4903137_misc",
+    "id": "oita-2026-12-26-morning-22-2364342_4903155_misc",
     "date": "2026-12-26",
     "weekday": "土",
     "time_band": "morning",
@@ -795,10 +319,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-26-morning-23-2364338_4903137_misc",
+    "id": "oita-2026-12-26-morning-23-2364342_4903155_misc",
     "date": "2026-12-26",
     "weekday": "土",
     "time_band": "morning",
@@ -809,10 +333,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-27-afternoon-24-2364338_4903137_misc",
+    "id": "oita-2026-12-27-afternoon-24-2364342_4903155_misc",
     "date": "2026-12-27",
     "weekday": "日",
     "time_band": "afternoon",
@@ -823,10 +347,10 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   },
   {
-    "id": "oita-2026-12-27-afternoon-25-2364338_4903137_misc",
+    "id": "oita-2026-12-27-afternoon-25-2364342_4903155_misc",
     "date": "2026-12-27",
     "weekday": "日",
     "time_band": "afternoon",
@@ -837,6 +361,6 @@
     "prefecture": "大分県",
     "source": "大分県警察",
     "source_url": "https://www.pref.oita.jp/site/keisatu/torishimarijouhou2.html",
-    "fetched_at": "2026-12-14T18:28:45+09:00"
+    "fetched_at": "2026-12-16T00:22:31+09:00"
   }
 ]
