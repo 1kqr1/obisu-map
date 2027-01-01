@@ -34,10 +34,11 @@
       <section id="map-section" aria-label="地図">
         <button id="map-toggle" type="button" aria-expanded="false" aria-controls="map-body" disabled>地図で見る</button>
         <div id="map-body" hidden>
-          <p id="map-legend">
+          <div id="map-legend">
             <span><i class="swatch day"></i>昼間</span><span><i class="swatch night"></i>早朝・夜間</span><span><i class="swatch both"></i>両方</span>
-          </p>
-          <div id="map-frame"><div id="map"></div><button id="reset-map-button" type="button">県全体</button></div>
+            <button id="reset-map-button" type="button">県全体</button>
+          </div>
+          <div id="map"></div>
           <p id="map-status" role="status"></p>
           <p class="note">線は路線、色のついた面は市町村のおおよその範囲です。押すと署ごとの予定が出ます。正確な地点は公表されていません。</p>
         </div>
