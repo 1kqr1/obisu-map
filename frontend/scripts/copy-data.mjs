@@ -15,7 +15,6 @@ const FILES = [
   "yamaguchi_enforcement_raw.json",
   "yamaguchi_x_information.json",
   "widget_yamaguchi.json",
-  "yamaguchi_label_anchors.json",
   "fixed_cameras.json",
 ];
 

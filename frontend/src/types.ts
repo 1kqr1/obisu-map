@@ -66,30 +66,15 @@ export interface XInformation {
   notices: EnforcementNotice[];
 }
 
-// 大分県のように住所レベルで地名が特定できる県は、区間ハイライトではなく
-// 点＋座標（ジオコーディング結果）として扱う。
-export interface MobilePoint {
-  id: string;
-  date: string;
-  weekday: string;
-  time_band: string;
-  raw_location: string;
-  lat: number | null;
-  lon: number | null;
-  accuracy: "town_level" | "failed";
-  prefecture: string;
-  source: string;
-  source_url: string;
-  fetched_at: string;
-}
-
 export interface AppData {
-  fixedCameras: FixedCamera[];
-  segments: EnforcementSegment[];
   schedules: EnforcementSchedule[];
-  mobilePoints: MobilePoint[];
   lastUpdated: string | null;
   xInformation: XInformation;
   hpCoverageDates: string[];
-  labelAnchors: Record<string, { coordinates: [number, number]; label: string }>;
+}
+
+/** 地図を開いたときだけ読み込むデータ。 */
+export interface MapData {
+  segments: EnforcementSegment[];
+  fixedCameras: FixedCamera[];
 }

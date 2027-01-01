@@ -3,65 +3,69 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="山口県警の公表情報から、今日の取締り予定を地図と一覧で確認できます。地点の入力は不要です。" />
+    <meta name="description" content="山口県警の公表情報から、今日の取締り予定を時間帯・路線・警察署ごとの一覧で確認できます。" />
     <title>山口県警取り締まり情報</title>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <div id="app">
-      <header id="page-header">
-        <div><p class="eyebrow">山口県限定・非公式</p><h1>山口県警取り締まり情報</h1></div>
-        <button id="today-button" type="button">今日に戻る</button>
-        <div id="date-controls">
-          <label>表示日<input id="date-input" type="date" required /></label>
-          <label>時間帯<select id="time-band-input"><option value="all">すべて</option><option value="day">昼間 6〜18時</option><option value="night">早朝・夜間</option></select></label>
-        </div>
-      </header>
-      <div id="map">
-        <div id="map-summary" role="status">今日の予定を読み込み中…</div>
-        <details id="map-legend">
-          <summary>地図の見方</summary>
-          <p><span class="legend-swatch legend-line-red"></span>公表路線の近似区間</p>
-          <p><span class="legend-swatch legend-fill-orange"></span>市町村で近似した管内</p>
-          <p>ラベルは管内の案内表示です。正確な取締り地点は公表されていません。</p>
-          <p>同じ市を複数署が管轄する場合、表示範囲が重なります。</p>
-        </details>
-        <button id="reset-map-button" type="button">山口県全体</button>
+    <header id="page-header">
+      <div class="title"><h1>山口県警取り締まり情報</h1><span>非公式</span></div>
+      <div id="date-controls">
+        <button id="previous-day" type="button" aria-label="前の日">‹</button>
+        <input id="date-input" type="date" aria-label="表示する日" required />
+        <button id="next-day" type="button" aria-label="次の日">›</button>
+        <button id="today-button" type="button" hidden>今日</button>
       </div>
-      <aside id="panel">
-        <section id="daily-information" aria-labelledby="daily-heading">
-          <h2 id="daily-heading">今日の公表予定</h2>
-          <p id="daily-status" role="status"></p>
-          <p class="map-note">管内・路線の目安を地図に表示しています。ラベルや一覧をタップすると詳細を確認できます。</p>
-          <div id="daily-results"></div>
-        </section>
-        <section id="x-information" aria-labelledby="x-information-heading">
-          <h2 id="x-information-heading">公式Xの追加情報</h2>
-          <p id="x-information-status" role="status"></p>
-          <div id="x-notices"></div>
-        </section>
-        <details id="route-tools">
-          <summary>経路沿いの予定を調べる</summary>
-          <form id="route-form">
-            <label>出発地<input id="from-input" type="text" placeholder="例: 周南市徳山" required /></label>
-            <label>目的地<input id="to-input" type="text" placeholder="例: 下関市長府" required /></label>
-            <button type="submit">経路を検索</button>
-            <button type="button" id="clear-route-button" hidden>経路をクリア</button>
-          </form>
-          <div id="route-status" role="status"></div>
-          <div id="route-results"></div>
+    </header>
+    <main>
+      <h2 id="daily-heading" aria-live="polite">今日</h2>
+      <section id="favorite-section" aria-label="よく走る署">
+        <div id="favorites"></div>
+        <details id="favorite-settings">
+          <summary>よく走る署を選ぶ</summary>
+          <div id="favorite-options" role="group" aria-label="よく走る署"></div>
         </details>
-        <footer id="app-footer">
-          <p><a href="/iphone/">iPhoneウィジェットを無料で追加（Scriptable）</a></p>
-          <p><a href="/downloads/yamaguchi-today-1.3.0.apk" download="yamaguchi-today-1.3.0.apk">Androidウィジェットをダウンロード（5.12MB）</a></p>
-          <p id="last-updated"></p>
-          <p>出典: 山口県警のHP・公式X。公表予定は変更・中止される場合があり、公表外の取締りもあります。</p>
-          <p>管内は市町村境界で近似しています。正確な地点・警察署の管轄境界を示すものではありません。</p>
-          <p class="attribution">地図: 国土地理院 / 道路・行政界: © OpenStreetMap contributors (ODbL) / 住所検索: 国土地理院 / 経路検索: OSRM</p>
-        </footer>
-      </aside>
-    </div>
+      </section>
+      <section aria-labelledby="daily-heading">
+        <p id="daily-status" role="status">予定を読み込んでいます…</p>
+        <div id="daily-results"></div>
+      </section>
+      <section id="map-section" aria-label="地図">
+        <button id="map-toggle" type="button" aria-expanded="false" aria-controls="map-body" disabled>地図で見る</button>
+        <div id="map-body" hidden>
+          <p id="map-legend">
+            <span><i class="swatch day"></i>昼間</span><span><i class="swatch night"></i>早朝・夜間</span><span><i class="swatch both"></i>両方</span>
+          </p>
+          <div id="map-frame"><div id="map"></div><button id="reset-map-button" type="button">県全体</button></div>
+          <p id="map-status" role="status"></p>
+          <p class="note">線は路線、色のついた面は市町村のおおよその範囲です。押すと署ごとの予定が出ます。正確な地点は公表されていません。</p>
+        </div>
+      </section>
+      <section aria-labelledby="x-information-heading">
+        <h2 id="x-information-heading">公式Xの追加情報</h2>
+        <div id="x-notices"></div>
+        <p id="x-information-status" class="note"></p>
+      </section>
+      <details id="route-tools">
+        <summary>経路沿いの予定を調べる</summary>
+        <form id="route-form">
+          <label>出発地<input id="from-input" type="text" placeholder="例: 周南市徳山" required /></label>
+          <label>目的地<input id="to-input" type="text" placeholder="例: 下関市長府" required /></label>
+          <button type="submit">経路を検索</button>
+          <button type="button" id="clear-route-button" hidden>経路をクリア</button>
+        </form>
+        <p id="route-status" role="status"></p>
+        <div id="route-results"></div>
+      </details>
+    </main>
+    <footer>
+      <p><a href="/iphone/">iPhoneウィジェットを無料で追加（Scriptable）</a></p>
+      <p><a href="/downloads/yamaguchi-today-1.3.0.apk" download="yamaguchi-today-1.3.0.apk">Androidウィジェットをダウンロード（5.12MB）</a></p>
+      <p id="last-updated"></p>
+      <p>出典: 山口県警のHP・公式X。公表予定は変更・中止される場合があり、公表外の取締りもあります。</p>
+      <p>地図: 国土地理院 / 道路・行政界: © OpenStreetMap contributors (ODbL) / 住所検索: 国土地理院 / 経路検索: OSRM</p>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

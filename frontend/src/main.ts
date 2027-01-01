@@ -1,318 +1,286 @@
-import "maplibre-gl/dist/maplibre-gl.css";
 import "./style.css";
-import { ObisuMap, defaultFilters, type MapFilters } from "./map";
+import type { ObisuMap } from "./map";
 import { dailySchedules, todayInJapan } from "./daily";
-import {
-  loadAppData,
-  schedulesForSegment,
-  timeBandLabel,
-  timeBandMatchesFilter,
-  type TimeBandFilter,
-} from "./data";
-import {
-  geocode,
-  fetchRoute,
-  segmentsAlongRoute,
-  pointsAlongRoute,
-  routeProgressKm,
-  segmentRouteProgressKm,
-} from "./route";
-import type { AppData, EnforcementSegment, FixedCamera, MobilePoint } from "./types";
+import { escapeHtml, loadAppData, loadMapData, timeBandLabel } from "./data";
+import { addDays, bandState, dateLabel, groupPlans, parseFavorites, roadLabel, STATIONS, type BandPlan } from "./plans";
+import type { AppData, EnforcementSchedule, MapData } from "./types";
 
-const mapEl = document.getElementById("map")!;
-const form = document.getElementById("route-form") as HTMLFormElement;
-const fromInput = document.getElementById("from-input") as HTMLInputElement;
-const toInput = document.getElementById("to-input") as HTMLInputElement;
-const dateInput = document.getElementById("date-input") as HTMLInputElement;
-const timeBandInput = document.getElementById("time-band-input") as HTMLSelectElement;
-const statusEl = document.getElementById("route-status")!;
-const resultsEl = document.getElementById("route-results")!;
-const lastUpdatedEl = document.getElementById("last-updated")!;
-const clearButton = document.getElementById("clear-route-button") as HTMLButtonElement;
-const xStatusEl = document.getElementById("x-information-status")!;
-const xNoticesEl = document.getElementById("x-notices")!;
-const dailyResultsEl = document.getElementById("daily-results")!;
-const dailyStatusEl = document.getElementById("daily-status")!;
-const dailyHeadingEl = document.getElementById("daily-heading")!;
-const mapSummaryEl = document.getElementById("map-summary")!;
-dateInput.value = todayInJapan();
-let followingToday = true;
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const dateInput = $<HTMLInputElement>("date-input");
+const todayButton = $<HTMLButtonElement>("today-button");
+const favoritesEl = $("favorites");
+const resultsEl = $("daily-results");
+const statusEl = $("daily-status");
+const mapSection = $("map-section");
+const mapBody = $("map-body");
+const mapToggle = $<HTMLButtonElement>("map-toggle");
+const mapStatus = $("map-status");
+const routeForm = $<HTMLFormElement>("route-form");
+const routeStatus = $("route-status");
+const routeResults = $("route-results");
+const clearRouteButton = $<HTMLButtonElement>("clear-route-button");
 
-const obisuMap = new ObisuMap(mapEl);
-
+const FAVORITES_KEY = "favorite-stations";
+function readFavorites(): string[] {
+  try { return parseFavorites(localStorage.getItem(FAVORITES_KEY)); } catch { return []; }
+}
+let favorites = readFavorites();
 let appData: AppData | null = null;
-let lastRouteLine: GeoJSON.LineString | null = null;
+let followingToday = true;
+let routeLine: GeoJSON.LineString | null = null;
+dateInput.value = todayInJapan();
 
-function currentFilters(): MapFilters { return defaultFilters(); }
+// ---- 一覧 ----
 
-function onFiltersChanged(): void {
-  if (!appData || !dateInput.value) return;
-  obisuMap.selectDate(dateInput.value, timeBandInput.value as TimeBandFilter, appData.labelAnchors);
-  renderDailyInformation();
-  renderXInformation();
-  if (lastRouteLine) renderMatches(lastRouteLine, appData, dateInput.value, timeBandInput.value as TimeBandFilter);
-}
-timeBandInput.addEventListener("change", onFiltersChanged);
-dateInput.addEventListener("change", () => {
-  if (!dateInput.value) dateInput.value = todayInJapan();
-  followingToday = dateInput.value === todayInJapan();
-  onFiltersChanged();
-});
-document.getElementById("today-button")!.addEventListener("click", () => {
-  dateInput.value = todayInJapan(); followingToday = true; onFiltersChanged(); obisuMap.showPrefecture();
-});
-document.getElementById("reset-map-button")!.addEventListener("click", () => obisuMap.showPrefecture());
-function refreshToday(): void {
-  if (followingToday && dateInput.value !== todayInJapan()) {
-    dateInput.value = todayInJapan(); onFiltersChanged();
-  }
-}
-setInterval(refreshToday, 60_000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshToday(); });
-
-function renderDailyInformation(): void {
+function render(): void {
+  const today = todayInJapan();
+  const date = dateInput.value;
+  $("daily-heading").textContent = dateLabel(date, today);
+  todayButton.hidden = date === today;
   if (!appData) return;
-  const schedules = dailySchedules(appData.schedules, dateInput.value, timeBandInput.value as TimeBandFilter);
-  const groups = new Map<string, typeof schedules>();
-  for (const s of schedules) groups.set(s.segment_id, [...(groups.get(s.segment_id) ?? []), s]);
-  const mapped = new Set(appData.segments.map(s => s.id));
-  const heading = dateInput.value === todayInJapan() ? "今日の公表予定" : `${dateInput.value.replaceAll("-", "/")}の公表予定`;
-  dailyHeadingEl.textContent = heading;
-  const coverage = appData.hpCoverageDates.includes(dateInput.value);
-  const noPlans = coverage && !dailySchedules(appData.schedules, dateInput.value, "all").length;
-  dailyStatusEl.textContent = noPlans
-    ? "県警の計画表に、この日の予定は載っていません。公表外の取締りが行われる場合があります。"
-    : coverage
-    ? `${groups.size}区間・管内 / ${schedules.length}件の予定（時間帯別）`
-    : "この日のHP予定は未取得です。確認できた情報だけを表示しています。";
-  mapSummaryEl.innerHTML = `${escapeHtml(dateInput.value.slice(5).replace("-", "/"))} ${noPlans ? "公表予定なし" : `${groups.size}区間・管内${coverage ? "" : " · HP未取得"}`}<small>管内の目安 · 正確な地点は未公表</small>`;
-  if (!schedules.length) {
-    dailyResultsEl.innerHTML = `<p>${noPlans ? "公表予定なし" : coverage ? "この条件に該当する公表予定はありません。" : "確認できた予定がありません。"}</p>`;
+  const schedules = dailySchedules(appData.schedules, date);
+  const covered = appData.hpCoverageDates.includes(date);
+  renderFavorites(schedules, covered);
+  renderPlans(schedules, covered);
+  renderXInformation();
+}
+
+const BAND_NAMES: Record<string, [string, string]> = {
+  early: ["早朝", "0〜6時（前日の夜から）"], day: ["昼間", "6〜18時"], night_early: ["夜間", "18時〜翌6時"],
+};
+function bandHeading(band: string): string {
+  const [name, hours] = BAND_NAMES[band] ?? [timeBandLabel(band), ""];
+  const state = dateInput.value === todayInJapan() ? bandState(dateInput.value, band) : null;
+  const tag = state === "now" ? `<span class="tag tag-now">いま</span>` : state === "done" ? `<span class="tag">終了</span>` : "";
+  return `<h3>${escapeHtml(name)}<small>${escapeHtml(hours)}</small>${tag}</h3>`;
+}
+
+function renderPlans(schedules: EnforcementSchedule[], covered: boolean): void {
+  statusEl.textContent = !covered
+    ? `この日の計画表はまだ取得できていません。${schedules.length ? "確認できた予定だけを表示しています。" : "予定がないという意味ではありません。"}`
+    : schedules.length ? ""
+    : "公表予定なし。県警の計画表に、この日の予定は載っていません。公表外の取締りが行われる場合があります。";
+  statusEl.hidden = !statusEl.textContent;
+  const plans: BandPlan[] = groupPlans(schedules);
+  if (covered && schedules.length) {
+    for (const band of ["day", "night_early"]) if (!plans.some(p => p.band === band)) plans.push({ band, roads: [] });
+    const order = ["early", "day", "night_early"];
+    plans.sort((a, b) => (order.indexOf(a.band) + 1 || 9) - (order.indexOf(b.band) + 1 || 9));
+  }
+  const links = sourceLinks(schedules);
+  resultsEl.innerHTML = plans.map(plan => `<section class="band band-${escapeHtml(plan.band)}">${bandHeading(plan.band)}
+    ${plan.roads.length ? `<dl>${plan.roads.map(r => `<div><dt>${escapeHtml(roadLabel(r.road))}</dt><dd>${r.stations.map(s =>
+      `<button type="button" class="station${favorites.includes(s.name) ? " is-favorite" : ""}" data-segment-id="${escapeHtml(s.segmentId)}"
+        aria-label="${escapeHtml(`${s.name}署管内 ${roadLabel(r.road)}を地図で見る`)}">${escapeHtml(s.name)}</button>`).join("")}</dd></div>`).join("")}</dl>`
+      : `<p class="empty">公表予定なし</p>`}</section>`).join("")
+    + (schedules.length ? `<p class="note">警察署の名前を押すと、地図でおおよその範囲を表示します。${links ? `出典: ${links}` : ""}</p>` : "");
+}
+
+function renderFavorites(schedules: EnforcementSchedule[], covered: boolean): void {
+  if (!favorites.length) {
+    favoritesEl.innerHTML = `<p class="note">よく走る署を選ぶと、その署の予定がいつも一番上に出ます。</p>`;
     return;
   }
-  dailyResultsEl.innerHTML = [...groups].sort((a, b) => a[1][0].police_station_raw.localeCompare(b[1][0].police_station_raw, "ja"))
-    .map(([id, rows]) => `<article class="daily-card">
-      <button class="schedule-focus" type="button" data-segment-id="${escapeHtml(id)}" ${mapped.has(id) ? "" : "disabled"}>
-        <strong>${escapeHtml(rows[0].police_station_raw)}署管内</strong><span>${escapeHtml(rows[0].road)}</span>
-        <small>${mapped.has(id) ? "地図で見る ↗" : "地図の位置は未取得"}</small>
-      </button>
-      <p>${rows.map(s => escapeHtml(timeBandLabel(s.time_band))).join("<br>")}</p>
-      <p class="source-links">${sourceLinks(rows)}</p>
-    </article>`).join("");
-  for (const button of dailyResultsEl.querySelectorAll<HTMLButtonElement>(".schedule-focus")) {
-    button.addEventListener("click", () => obisuMap.focusSegment(button.dataset.segmentId!));
-  }
+  favoritesEl.innerHTML = `<ul>${favorites.map(name => {
+    const plans = groupPlans(schedules.filter(s => s.police_station_raw === name));
+    const detail = plans.length
+      ? plans.map(p => `<span><b>${escapeHtml(BAND_NAMES[p.band]?.[0] ?? timeBandLabel(p.band))}</b>${p.roads.map(r => `<i>${escapeHtml(roadLabel(r.road))}</i>`).join("・")}</span>`).join("")
+      : `<span class="empty">${covered ? "公表予定なし" : "計画表は未取得"}</span>`;
+    return `<li class="${plans.length ? "has-plan" : ""}"><strong>${escapeHtml(name)}</strong><div>${detail}</div></li>`;
+  }).join("")}</ul>`;
 }
-function sourceLinks(rows: AppData["schedules"]): string {
+
+$("favorite-options").innerHTML = STATIONS.map(name =>
+  `<label><input type="checkbox" value="${name}"${favorites.includes(name) ? " checked" : ""} /><span>${name}</span></label>`).join("");
+$("favorite-options").addEventListener("change", () => {
+  const checked = [...document.querySelectorAll<HTMLInputElement>("#favorite-options input:checked")].map(i => i.value);
+  favorites = parseFavorites(JSON.stringify(checked));
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites)); } catch { /* 保存できない端末でも、この画面では使える */ }
+  render();
+});
+
+const OFFICIAL_SOURCE = /^https:\/\/(?:www\.pref\.yamaguchi\.lg\.jp\/|x\.com\/YamaguchiPolice\/status\/\d+$)/;
+function sourceLinks(rows: EnforcementSchedule[]): string {
   const sources = new Map<string, string>();
-  for (const row of rows) for (const source of [row, ...(row.additional_sources ?? [])]) {
-    if (/^https:\/\/(?:www\.pref\.yamaguchi\.lg\.jp\/|x\.com\/YamaguchiPolice\/status\/\d+$)/.test(source.source_url))
-      sources.set(source.source_url, source.source_url.includes("x.com") ? "公式X" : "県警HP");
+  for (const row of rows) for (const { source_url } of [row, ...(row.additional_sources ?? [])]) {
+    if (OFFICIAL_SOURCE.test(source_url)) sources.set(source_url, source_url.includes("x.com") ? "公式X" : "県警HP");
   }
   return [...sources].map(([url, label]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${label}</a>`).join(" · ");
 }
 
+// ---- 公式X ----
+
 function renderXInformation(): void {
   if (!appData) return;
   const info = appData.xInformation;
-  const verified = info.verified_at ? info.verified_at.slice(0, 10) : "不明";
-  xStatusEl.textContent = info.status === "api"
-    ? `公式X 最終取得: ${verified}`
-    : info.status === "manual_snapshot"
-      ? `確認済み投稿（${verified}確認）。自動更新は準備中です。`
-      : "公式Xの情報を読み込めませんでした。HPの予定を表示しています。";
-  const prefSet = new Set(currentFilters().prefectures);
-  const geometryIds = new Set(appData.segments.map((s) => s.id));
-  // 新しい路線・未知の管轄でジオメトリを作れなくても、予定自体は落とさない。
-  const unmapped = appData.schedules.filter((s) => s.prefecture === "山口県" && !geometryIds.has(s.segment_id) && prefSet.has(s.prefecture))
-    .filter((s) => s.date === dateInput.value)
-    .filter((s) => timeBandMatchesFilter(s.time_band, timeBandInput.value as TimeBandFilter));
-  const unmappedHtml = unmapped.length ? `<details class="x-notice"><summary>地図に表示できない予定（${unmapped.length}件）</summary><ul>${unmapped.map((s) =>
-    `<li>${escapeHtml(s.date)} ${escapeHtml(timeBandLabel(s.time_band))} ${escapeHtml(s.road)} / ${escapeHtml(s.police_station_raw)}</li>`
-  ).join("")}</ul><p>場所は各県警の原情報を確認してください。</p></details>` : "";
+  const verified = info.verified_at?.slice(0, 10) ?? "不明";
+  $("x-information-status").textContent = info.status === "api" ? `公式X 最終取得: ${verified}`
+    : info.status === "manual_snapshot" ? `${verified}に確認した投稿までを表示しています。自動更新は準備中です。`
+    : "公式Xの情報を読み込めませんでした。";
   const notices = info.notices
-    .filter((n) => prefSet.has(n.prefecture))
-    .filter((n) => n.dates.length === 0 || n.dates.includes(dateInput.value))
-    .filter((n) => timeBandMatchesFilter(n.time_band, timeBandInput.value as TimeBandFilter))
+    .filter(n => n.prefecture === "山口県" && (!n.dates.length || n.dates.includes(dateInput.value)))
     .sort((a, b) => b.published_at.localeCompare(a.published_at));
-  if (!notices.length) {
-    xNoticesEl.innerHTML = "<p>この条件に該当する追加情報はありません。</p>" + unmappedHtml;
-    return;
-  }
-  const today = todayInJapan();
-  xNoticesEl.innerHTML = notices.map((n) => {
-    const past = n.dates.length > 0 && n.dates.every((d) => d < today);
-    const dateLabel = n.dates.length ? n.dates.map((d) => d.slice(5).replace("-", "/")).join("・") : "日付は原投稿を確認";
-    // 市内予告は場所を特定できないため、地図の点や特定国道へ変換しない。
-    const source = /^https:\/\/x\.com\/YamaguchiPolice\/status\/\d+$/.test(n.source_url)
-      ? `<a href="${escapeHtml(n.source_url)}" target="_blank" rel="noopener noreferrer">公式Xの原投稿</a>` : "出典を確認できません";
-    return `<article class="x-notice">
-      <h3>${escapeHtml(n.title)}${past ? "（過去の告知）" : ""}</h3>
-      <p>${escapeHtml(dateLabel)} / ${escapeHtml(n.location)}</p>
-      <p>${escapeHtml(timeBandLabel(n.time_band))}${n.location_accuracy === "city_level" ? "・市内の具体的な場所は公表されていません" : ""}</p>
+  // 市内予告は場所を特定できないため、地図の点や特定国道へ変換しない。
+  $("x-notices").innerHTML = notices.map(n => `<article class="x-notice">
+      <h3>${escapeHtml(n.title)}</h3>
+      <p>${n.dates.length ? "" : "日付は原投稿を確認 / "}${escapeHtml(n.location)} / ${escapeHtml(timeBandLabel(n.time_band))}</p>
+      ${n.location_accuracy === "city_level" ? "<p>市内の具体的な場所は公表されていません。</p>" : ""}
       <details><summary>投稿内容</summary><p class="x-notice-text">${escapeHtml(n.text)}</p></details>
-      <p>${source}</p>
-    </article>`;
-  }).join("") + unmappedHtml;
+      <p>${OFFICIAL_SOURCE.test(n.source_url) ? `<a href="${escapeHtml(n.source_url)}" target="_blank" rel="noopener noreferrer">公式Xの原投稿</a>` : "出典を確認できません"}</p>
+    </article>`).join("") || `<p class="empty">この日の追加情報はありません。</p>`;
 }
 
-async function init(): Promise<void> {
-  await obisuMap.whenReady();
+// ---- 日付 ----
+
+function setDate(date: string): void {
+  dateInput.value = date || todayInJapan();
+  followingToday = dateInput.value === todayInJapan();
+  render();
+  void updateMapDate();
+}
+dateInput.addEventListener("change", () => setDate(dateInput.value));
+$("previous-day").addEventListener("click", () => setDate(addDays(dateInput.value, -1)));
+$("next-day").addEventListener("click", () => setDate(addDays(dateInput.value, 1)));
+todayButton.addEventListener("click", () => setDate(todayInJapan()));
+function refresh(): void {
+  if (followingToday && dateInput.value !== todayInJapan()) setDate(todayInJapan());
+}
+let renderedHour = new Date().getHours();
+setInterval(() => {
+  refresh();
+  // 「いま」「終了」の表示を時間帯の変わり目で更新する。
+  if (renderedHour !== new Date().getHours()) { renderedHour = new Date().getHours(); render(); }
+}, 60_000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { refresh(); render(); } });
+
+// ---- 地図（開いたときだけ読み込む） ----
+
+interface LoadedMap { view: ObisuMap; data: MapData }
+let mapPromise: Promise<LoadedMap> | null = null;
+
+async function createMap(): Promise<LoadedMap> {
+  if (!appData) throw new Error("予定データが読み込まれていません");
+  const [{ ObisuMap }, data] = await Promise.all([import("./map"), loadMapData()]);
+  const container = $("map");
+  container.replaceChildren();
+  const view = new ObisuMap(container);
+  await view.whenReady();
+  view.setData(data, appData.schedules);
+  view.selectDate(dateInput.value);
+  view.showPrefecture();
+  return { view, data };
+}
+
+async function openMap(): Promise<LoadedMap | null> {
+  mapBody.hidden = false;
+  mapToggle.setAttribute("aria-expanded", "true");
+  mapToggle.textContent = "地図を閉じる";
+  if (!mapPromise) mapStatus.textContent = "地図を読み込んでいます…";
   try {
-    appData = await loadAppData();
-    obisuMap.setData(appData.segments, appData.schedules, appData.fixedCameras, appData.mobilePoints);
-    obisuMap.applyFilters(defaultFilters());
-    onFiltersChanged();
-    obisuMap.showPrefecture();
-    if (appData.lastUpdated) {
-      const d = new Date(appData.lastUpdated);
-      lastUpdatedEl.textContent = `データ最終更新: ${d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}（日本時間）`;
-    }
+    mapPromise ??= createMap();
+    const loaded = await mapPromise;
+    mapStatus.textContent = "";
+    loaded.view.map.resize();
+    return loaded;
   } catch (err) {
-    dailyStatusEl.textContent = "データを読み込めませんでした。ページを再読み込みしてください。";
-    mapSummaryEl.textContent = "データの読み込みに失敗";
-    setStatus(`データの読み込みに失敗しました: ${(err as Error).message}`, true);
+    console.error(err);
+    mapPromise = null;
+    mapStatus.textContent = "地図を読み込めませんでした。一覧はそのまま使えます。";
+    return null;
   }
 }
+function closeMap(): void {
+  mapBody.hidden = true;
+  mapToggle.setAttribute("aria-expanded", "false");
+  mapToggle.textContent = "地図で見る";
+}
+async function updateMapDate(): Promise<void> {
+  if (!mapPromise) return;
+  const loaded = await mapPromise.catch(() => null);
+  if (!loaded) return;
+  mapStatus.textContent = "";
+  loaded.view.selectDate(dateInput.value);
+  if (routeLine) await renderMatches(routeLine, loaded);
+}
+mapToggle.addEventListener("click", () => { if (mapBody.hidden) void openMap(); else closeMap(); });
+$("reset-map-button").addEventListener("click", async () => { (await mapPromise?.catch(() => null))?.view.showPrefecture(); });
+resultsEl.addEventListener("click", async (e) => {
+  const button = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-segment-id]");
+  if (!button) return;
+  const loading = openMap();
+  mapSection.scrollIntoView({ block: "start" });
+  const loaded = await loading;
+  if (loaded && !loaded.view.focusSegment(button.dataset.segmentId!)) {
+    mapStatus.textContent = "この予定は、地図に出せる範囲のデータがありません。";
+  }
+});
 
-form.addEventListener("submit", async (e) => {
+// ---- 経路 ----
+
+routeForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!appData) return;
-  setStatus("経路を検索しています…", false);
-  resultsEl.innerHTML = "";
-  clearButton.hidden = true;
-  lastRouteLine = null;
-
+  setRouteStatus("経路を検索しています…");
+  routeResults.innerHTML = "";
+  clearRouteButton.hidden = true;
+  routeLine = null;
   try {
-    const [from, to] = await Promise.all([geocode(fromInput.value), geocode(toInput.value)]);
+    const [loaded, { geocode, fetchRoute }] = await Promise.all([openMap(), import("./route")]);
+    if (!loaded) throw new Error("地図を読み込めませんでした");
+    loaded.view.clearRoute();
+    const [from, to] = await Promise.all([
+      geocode($<HTMLInputElement>("from-input").value), geocode($<HTMLInputElement>("to-input").value)]);
     const route = await fetchRoute(from, to);
-    obisuMap.showRoute(route.line);
-    clearButton.hidden = false;
-    lastRouteLine = route.line;
-
-    setStatus(
-      `${from.label} → ${to.label}（約${route.distanceKm.toFixed(1)}km, ${Math.round(route.durationMin)}分）`,
-      false,
-    );
-    renderMatches(route.line, appData, dateInput.value, timeBandInput.value as TimeBandFilter);
+    loaded.view.showRoute(route.line);
+    routeLine = route.line;
+    clearRouteButton.hidden = false;
+    setRouteStatus(`${from.label} → ${to.label}（約${route.distanceKm.toFixed(1)}km、${Math.round(route.durationMin)}分）`);
+    await renderMatches(route.line, loaded);
   } catch (err) {
-    setStatus(`検索に失敗しました: ${(err as Error).message}`, true);
+    setRouteStatus(`検索に失敗しました: ${(err as Error).message}`, true);
   }
 });
-
-clearButton.addEventListener("click", () => {
-  obisuMap.clearRoute();
-  clearButton.hidden = true;
-  lastRouteLine = null;
-  resultsEl.innerHTML = "";
-  setStatus("", false);
+clearRouteButton.addEventListener("click", async () => {
+  routeLine = null;
+  clearRouteButton.hidden = true;
+  routeResults.innerHTML = "";
+  setRouteStatus("");
+  (await mapPromise?.catch(() => null))?.view.clearRoute();
 });
 
-function renderMatches(
-  routeLine: GeoJSON.LineString,
-  data: AppData,
-  targetDate: string,
-  targetTimeBand: TimeBandFilter,
-): void {
-  const filters = currentFilters();
-  const prefSet = new Set(filters.prefectures);
-
-  const matchedSegments = filters.showMobileSegments
-    ? segmentsAlongRoute(routeLine, data.segments)
-        .filter((seg) => prefSet.has(seg.prefecture))
-        .filter((seg) =>
-          schedulesForSegment(dailySchedules(data.schedules, targetDate, targetTimeBand), seg.id).some(
-            (s) => (!targetDate || s.date === targetDate) && timeBandMatchesFilter(s.time_band, targetTimeBand),
-          ),
-        )
-    : [];
-
-  const matchedCameras = filters.showFixed
-    ? pointsAlongRoute(routeLine, data.fixedCameras).filter((c) => prefSet.has(c.prefecture))
-    : [];
-
-  const matchedPoints = filters.showMobilePoints
-    ? pointsAlongRoute(routeLine, data.mobilePoints)
-        .filter((p) => prefSet.has(p.prefecture))
-        .filter((p) => !targetDate || p.date === targetDate)
-        .filter((p) => timeBandMatchesFilter(p.time_band, targetTimeBand))
-    : [];
-
+async function renderMatches(line: GeoJSON.LineString, { view, data }: LoadedMap): Promise<void> {
+  if (!appData) return;
+  const { segmentsAlongRoute, pointsAlongRoute, routeProgressKm, segmentRouteProgressKm } = await import("./route");
+  const schedules = dailySchedules(appData.schedules, dateInput.value);
+  const active = new Set(schedules.map(s => s.segment_id));
   // FR-13: 出発地からの経路上の順序で並べる。
-  const segmentsSorted = matchedSegments
-    .map((seg) => ({ seg, progress: segmentRouteProgressKm(routeLine, seg) }))
-    .sort((a, b) => a.progress - b.progress)
-    .map((x) => x.seg);
-  const camerasSorted = matchedCameras
-    .map((c) => ({ c, progress: routeProgressKm(routeLine, c.lat as number, c.lon as number) }))
-    .sort((a, b) => a.progress - b.progress)
-    .map((x) => x.c);
-  const pointsSorted = matchedPoints
-    .map((p) => ({ p, progress: routeProgressKm(routeLine, p.lat as number, p.lon as number) }))
-    .sort((a, b) => a.progress - b.progress)
-    .map((x) => x.p);
-
-  obisuMap.setMatches({
-    segmentIds: segmentsSorted.map((s) => s.id),
-    cameraIds: camerasSorted.map((c) => c.id),
-    pointIds: pointsSorted.map((p) => p.id),
-  });
-
-  renderResults(segmentsSorted, camerasSorted, pointsSorted, data, targetDate, targetTimeBand);
+  const byProgress = <T>(items: T[], progress: (item: T) => number) =>
+    items.map(item => ({ item, at: progress(item) })).sort((a, b) => a.at - b.at).map(x => x.item);
+  const segments = byProgress(segmentsAlongRoute(line, data.segments.filter(s => active.has(s.id))), s => segmentRouteProgressKm(line, s));
+  const cameras = byProgress(pointsAlongRoute(line, data.fixedCameras), c => routeProgressKm(line, c.lat, c.lon));
+  view.setMatches({ segmentIds: segments.map(s => s.id), cameraIds: cameras.map(c => c.id) });
+  const bandsFor = (id: string) => groupPlans(schedules.filter(s => s.segment_id === id)).map(p => BAND_NAMES[p.band]?.[0] ?? timeBandLabel(p.band)).join("・");
+  routeResults.innerHTML = !segments.length && !cameras.length ? "<p>経路沿いの公表予定は見つかりませんでした。</p>"
+    : (cameras.length ? `<h3>固定式オービス（${cameras.length}件）</h3><ul>${cameras.map(c => `<li>${escapeHtml(c.road)}</li>`).join("")}</ul>` : "")
+    + (segments.length ? `<h3>経路沿いの予定（${segments.length}件、出発地に近い順）</h3><ul>${segments.map(s =>
+      `<li>${escapeHtml(roadLabel(s.road))} / ${escapeHtml(s.police_station_raw)}署管内（${escapeHtml(bandsFor(s.id))}）</li>`).join("")}</ul>` : "");
+}
+function setRouteStatus(message: string, isError = false): void {
+  routeStatus.textContent = message;
+  routeStatus.classList.toggle("error", isError);
 }
 
-function renderResults(
-  segments: EnforcementSegment[],
-  cameras: FixedCamera[],
-  points: MobilePoint[],
-  data: AppData,
-  targetDate: string,
-  targetTimeBand: TimeBandFilter,
-): void {
-  if (segments.length === 0 && cameras.length === 0 && points.length === 0) {
-    resultsEl.innerHTML = "<p>経路沿いにオービス・取締り予定は見つかりませんでした。</p>";
-    return;
-  }
+// ---- 起動 ----
 
-  let html = "";
-  if (cameras.length > 0) {
-    html += `<h2>固定式オービス（${cameras.length}件）</h2><ul>`;
-    for (const cam of cameras) {
-      html += `<li>${escapeHtml(cam.road)}（${escapeHtml(cam.prefecture)}）</li>`;
-    }
-    html += "</ul>";
+render();
+try {
+  appData = await loadAppData();
+  render();
+  mapToggle.disabled = false;
+  if (appData.lastUpdated) {
+    $("last-updated").textContent = `データ最終更新: ${new Date(appData.lastUpdated).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`;
   }
-  if (segments.length > 0) {
-    html += `<h2>速度取締り予定の区間（${segments.length}件、出発地から近い順）</h2><ul>`;
-    for (const seg of segments) {
-      const dates = schedulesForSegment(dailySchedules(data.schedules, targetDate, targetTimeBand), seg.id)
-        .filter((s) => !targetDate || s.date === targetDate)
-        .filter((s) => timeBandMatchesFilter(s.time_band, targetTimeBand))
-        .map((s) => `${s.date}(${timeBandLabel(s.time_band)})`)
-        .join(", ");
-      html += `<li>${escapeHtml(seg.road)} / ${escapeHtml(seg.police_station)}（${escapeHtml(seg.prefecture)}）${dates ? `（${escapeHtml(dates)}）` : ""}</li>`;
-    }
-    html += "</ul>";
-  }
-  if (points.length > 0) {
-    html += `<h2>可搬式オービス 取締り地点（${points.length}件、出発地から近い順）</h2><ul>`;
-    for (const p of points) {
-      html += `<li>${escapeHtml(p.raw_location)}（${escapeHtml(p.prefecture)}） ${p.date}(${escapeHtml(timeBandLabel(p.time_band))})</li>`;
-    }
-    html += "</ul>";
-  }
-  resultsEl.innerHTML = html;
+} catch (err) {
+  console.error(err);
+  statusEl.hidden = false;
+  statusEl.textContent = "データを読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。";
 }
-
-function setStatus(message: string, isError: boolean): void {
-  statusEl.textContent = message;
-  statusEl.classList.toggle("error", isError);
-}
-
-function escapeHtml(s: string): string {
-  const div = document.createElement("div");
-  div.textContent = s;
-  return div.innerHTML;
-}
-
-init();

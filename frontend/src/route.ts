@@ -1,5 +1,5 @@
 import * as turf from "@turf/turf";
-import type { EnforcementSegment, FixedCamera, MobilePoint } from "./types";
+import type { EnforcementSegment } from "./types";
 
 const GSI_ADDRESS_SEARCH = "https://msearch.gsi.go.jp/address-search/AddressSearch";
 const OSRM_DEMO = "https://router.project-osrm.org/route/v1/driving";
@@ -121,5 +121,3 @@ export function segmentRouteProgressKm(routeLine: GeoJSON.LineString, segment: E
   const [lon, lat] = centroid.geometry.coordinates;
   return routeProgressKm(routeLine, lat, lon);
 }
-
-export type { FixedCamera, MobilePoint };
