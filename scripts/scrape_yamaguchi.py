@@ -97,7 +97,8 @@ def download_pdf(url: str, dest_dir: Path) -> Path:
     return dest
 
 
-def parse_table(pdf_path: Path) -> list[ScheduleRecord]:
+def parse_table(pdf_path: Path) -> tuple[list[ScheduleRecord], list[str]]:
+    """予定のレコードと、計画表に載っている日付（予定が空欄の日も含む）を返す。"""
     with pdfplumber.open(pdf_path) as pdf:
         table = pdf.pages[0].extract_table()
 
@@ -114,6 +115,7 @@ def parse_table(pdf_path: Path) -> list[ScheduleRecord]:
     fetched_at = datetime.now(tz=JST).isoformat(timespec="seconds")
 
     records: list[ScheduleRecord] = []
+    plan_dates: set[str] = set()
     current_date: str | None = None
     current_weekday: str | None = None
 
@@ -130,6 +132,7 @@ def parse_table(pdf_path: Path) -> list[ScheduleRecord]:
 
         if not road_cell or current_date is None:
             continue
+        plan_dates.add(current_date)
         road = to_halfwidth(road_cell).replace(" ", "").replace("　", "")
 
         for cell, band in ((day_cell, "day"), (night_cell, "night_early")):
@@ -153,10 +156,13 @@ def parse_table(pdf_path: Path) -> list[ScheduleRecord]:
                         fetched_at=fetched_at,
                     )
                 )
-    return records
+    # 1件も読めないPDFは書式変更の可能性があるため、全日「予定なし」とは扱わない。
+    return records, sorted(plan_dates) if records else []
 
 
-def run(output_path: Path, raw_dir: Path, local_pdf: list[Path] | None = None) -> list[ScheduleRecord]:
+def run(
+    output_path: Path, raw_dir: Path, coverage_path: Path, local_pdf: list[Path] | None = None
+) -> list[ScheduleRecord]:
     pdf_paths: list[Path] = []
 
     if local_pdf:
@@ -175,12 +181,19 @@ def run(output_path: Path, raw_dir: Path, local_pdf: list[Path] | None = None) -
             time.sleep(REQUEST_INTERVAL_SEC)
 
     all_records: list[ScheduleRecord] = []
+    plan_dates: set[str] = set()
     for path in pdf_paths:
-        all_records.extend(parse_table(path))
+        records, dates = parse_table(path)
+        all_records.extend(records)
+        plan_dates.update(dates)
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps([asdict(r) for r in all_records], ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    coverage_path.write_text(
+        json.dumps({"dates": sorted(plan_dates)}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     return all_records
@@ -199,11 +212,17 @@ def main() -> int:
         type=Path,
         default=Path("data/processed/yamaguchi_enforcement_raw.json"),
     )
+    parser.add_argument(
+        "--coverage-output",
+        type=Path,
+        default=Path("data/processed/yamaguchi_hp_coverage.json"),
+        help="計画表に載っている日付の一覧（予定が空欄の日も含む）",
+    )
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
     args = parser.parse_args()
 
     try:
-        records = run(args.output, args.raw_dir, local_pdf=args.local_pdf)
+        records = run(args.output, args.raw_dir, args.coverage_output, local_pdf=args.local_pdf)
     except Exception as exc:  # noqa: BLE001 — GitHub Actionsのログに理由を残すため捕捉して失敗させる
         print(f"[ERROR] 山口県データ取得に失敗しました: {exc}", file=sys.stderr)
         return 1

@@ -12,10 +12,11 @@ JST = timezone(timedelta(hours=9))
 TIME_LABELS = {"day": "昼間 6:00〜18:00", "night_early": "夜間 18:00〜翌6:00", "unspecified": "時間帯の記載なし"}
 
 
-def build_feed(hp: list[dict], x: dict) -> dict:
+def build_feed(hp: list[dict], x: dict, plan_dates: list[str] | None = None) -> dict:
     # HPにのみある予定を維持し、Xの同じ予定で二重計上しない。
     schedules = {}
-    coverage = sorted({s["date"] for s in hp if s["prefecture"] == "山口県"})
+    # 計画表にあるが予定が空欄の日も取得済みとし、「未取得」と区別する。
+    coverage = sorted({s["date"] for s in hp if s["prefecture"] == "山口県"} | set(plan_dates or []))
     for record in x.get("schedules", []) + hp:
         if record["prefecture"] != "山口県":
             continue
@@ -73,7 +74,8 @@ def main():
     args = parser.parse_args()
     hp = json.loads((ROOT / "data/processed/yamaguchi_enforcement_raw.json").read_text())
     x = json.loads((ROOT / "data/processed/yamaguchi_x_information.json").read_text())
-    feed = build_feed(hp, x)
+    plan_dates = json.loads((ROOT / "data/processed/yamaguchi_hp_coverage.json").read_text())["dates"]
+    feed = build_feed(hp, x, plan_dates)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     tmp = args.output.with_suffix(".tmp")
     tmp.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

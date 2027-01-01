@@ -38,6 +38,12 @@ class WidgetFeedTests(unittest.TestCase):
         # 16日はXの告知しかないので、HPの完全な計画を取得済みとしない。
         self.assertNotIn("2026-10-16", feed["hp_coverage_dates"])
 
+    def test_blank_plan_day_is_covered_without_entries(self):
+        feed = feed_module.build_feed(self.hp, {}, ["2026-12-31"])
+        self.assertIn("2026-12-31", feed["hp_coverage_dates"])
+        self.assertEqual(feed["days"]["2026-12-31"], [])
+        self.assertNotIn("2027-01-01", feed["hp_coverage_dates"])
+
     def test_x_missing_does_not_remove_hp(self):
         feed = feed_module.build_feed(self.hp, {})
         self.assertEqual(feed["x_status"], "unavailable")

@@ -79,12 +79,15 @@ function renderDailyInformation(): void {
   const heading = dateInput.value === todayInJapan() ? "今日の公表予定" : `${dateInput.value.replaceAll("-", "/")}の公表予定`;
   dailyHeadingEl.textContent = heading;
   const coverage = appData.hpCoverageDates.includes(dateInput.value);
-  dailyStatusEl.textContent = coverage
+  const noPlans = coverage && !dailySchedules(appData.schedules, dateInput.value, "all").length;
+  dailyStatusEl.textContent = noPlans
+    ? "県警の計画表に、この日の予定は載っていません。公表外の取締りが行われる場合があります。"
+    : coverage
     ? `${groups.size}区間・管内 / ${schedules.length}件の予定（時間帯別）`
     : "この日のHP予定は未取得です。確認できた情報だけを表示しています。";
-  mapSummaryEl.innerHTML = `${escapeHtml(dateInput.value.slice(5).replace("-", "/"))} ${groups.size}区間・管内${coverage ? "" : " · HP未取得"}<small>管内の目安 · 正確な地点は未公表</small>`;
+  mapSummaryEl.innerHTML = `${escapeHtml(dateInput.value.slice(5).replace("-", "/"))} ${noPlans ? "公表予定なし" : `${groups.size}区間・管内${coverage ? "" : " · HP未取得"}`}<small>管内の目安 · 正確な地点は未公表</small>`;
   if (!schedules.length) {
-    dailyResultsEl.innerHTML = `<p>${coverage ? "この条件に該当する公表予定はありません。" : "確認できた予定がありません。"}</p>`;
+    dailyResultsEl.innerHTML = `<p>${noPlans ? "公表予定なし" : coverage ? "この条件に該当する公表予定はありません。" : "確認できた予定がありません。"}</p>`;
     return;
   }
   dailyResultsEl.innerHTML = [...groups].sort((a, b) => a[1][0].police_station_raw.localeCompare(b[1][0].police_station_raw, "ja"))
